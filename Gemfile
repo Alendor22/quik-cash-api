@@ -6,6 +6,8 @@ ruby '3.1.7'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'dotenv-rails', '~> 2.1', '>= 2.1.1'
 gem 'rails', '~> 6.0.2', '>= 6.0.2.2'
+# Nokogiri 1.10.x cannot build reliably on Render's Ruby 3.1 image.
+gem 'nokogiri', '~> 1.16.8'
 # Use postgresql as the database for Active Record
 gem 'pg', '>= 0.18', '< 2.0'
 # Use Puma as the app server
