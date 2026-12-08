@@ -7,7 +7,7 @@
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins 'localhost:3000'
+    # Set CORS_ORIGINS to comma-separated deployed frontend origins.\n    origins(*ENV.fetch('CORS_ORIGINS', 'http://localhost:3000').split(',').map(&:strip))
 
     resource '*',
       headers: :any,
