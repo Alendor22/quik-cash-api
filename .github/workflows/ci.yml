@@ -13,6 +13,8 @@ permissions:
 jobs:
   boot-check:
     runs-on: ubuntu-latest
+    env:
+      BUNDLE_WITHOUT: development:test
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
