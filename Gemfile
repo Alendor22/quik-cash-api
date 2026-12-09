@@ -19,7 +19,7 @@ gem "puma", ">= 4.3.5"
 # gem 'redis', '~> 4.0'
 # Use Active Model has_secure_password
 gem 'bcrypt', '~> 3.1.7'
-gem 'jwt'
+gem 'jwt', '~> 2.10'
 
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'

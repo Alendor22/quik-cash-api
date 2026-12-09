@@ -10,6 +10,7 @@ class User < ApplicationRecord
   
   validates :username, presence: true
   validates :username, uniqueness: true
+  validates :clerk_id, uniqueness: true, allow_nil: true
 
   has_secure_password
 

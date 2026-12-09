@@ -11,13 +11,10 @@ class Api::V1::AuthController < ApplicationController
   end
 
   def persist
-    if request.headers['Authorization']
-      encoded_token = request.headers['Authorization'].split(' ')[1]
-      token = JWT.decode(encoded_token, secret)
-      user_id = token[0]['user_id']
-      @user = User.find(user_id)
-      render json: @user
-    end
+    user = current_user
+    return render_unauthorized_response unless user
+
+    render json: user.as_json(except: [:password_digest])
   end
 
   private
