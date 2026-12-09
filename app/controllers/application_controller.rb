@@ -75,7 +75,14 @@ class ApplicationController < ActionController::API
 
     user = User.find_or_initialize_by(clerk_id: clerk_id)
     if user.new_record?
-      user.username = payload['email'].presence || payload['preferred_username'].presence || "qc_#{clerk_id.last(12)}"
+      base_username = payload['email'].presence || payload['preferred_username'].presence || "qc_#{clerk_id.last(12)}"
+      username = base_username
+      suffix = 1
+      while User.exists?(username: username)
+        username = "#{base_username}_#{suffix}"
+        suffix += 1
+      end
+      user.username = username
       user.password = SecureRandom.hex(32)
       user.save!
     end
