@@ -30,6 +30,7 @@ class Api::V1::ListingsController < ApplicationController
   def update
     if @listing.seller_id == current_user&.id
       update_attributes = listing_params.except(:seller_id, :buyer_id)
+      update_attributes[:buyer_id] = current_user.id if listing_params[:sold] && current_user
     elsif !@listing.sold? && listing_params[:sold] && current_user
       update_attributes = { sold: true, buyer_id: current_user.id }
     else
