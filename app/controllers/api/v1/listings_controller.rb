@@ -16,8 +16,9 @@ class Api::V1::ListingsController < ApplicationController
 
   # POST /listings
   def create
-    current_user ? current_user : render_unauthorized_response
-    listing = Listing.new(listing_params)
+    return render_unauthorized_response unless current_user
+
+    listing = Listing.new(listing_params.merge(seller_id: current_user.id))
       if listing.save
         render json: listing, status: :created
       else
@@ -27,7 +28,16 @@ class Api::V1::ListingsController < ApplicationController
 
   # PATCH/PUT /listings/1
   def update
-    if @listing.update(listing_params)
+    if @listing.seller_id == current_user&.id
+      update_attributes = listing_params.except(:seller_id, :buyer_id)
+      update_attributes[:buyer_id] = current_user.id if listing_params[:sold] && current_user
+    elsif !@listing.sold? && listing_params[:sold] && current_user
+      update_attributes = { sold: true, buyer_id: current_user.id }
+    else
+      return render json: { error: "You cannot modify this listing." }, status: :forbidden
+    end
+
+    if @listing.update(update_attributes)
       render json: @listing
     else
       render json: @listing.errors, status: :unprocessable_entity
@@ -36,6 +46,8 @@ class Api::V1::ListingsController < ApplicationController
 
   # DELETE /listings/1
   def destroy
+    return render json: { error: "You cannot delete this listing." }, status: :forbidden unless @listing.seller_id == current_user&.id
+
     @listing.destroy
   end
 
