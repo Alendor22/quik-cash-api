@@ -35,3 +35,5 @@ jobs:
           TOKEN_SECRET: ci-only-token-secret
           CORS_ORIGINS: https://quickcash.alendor.dev,http://localhost:3000
           CORS_CHECK_ORIGIN: https://quickcash.alendor.dev
+          # Placeholder so database.yml's ERB loads; the check never connects.
+          DATABASE_URL: postgres://ci:ci@localhost:5432/ci_unused
