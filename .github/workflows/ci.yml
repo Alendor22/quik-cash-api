@@ -27,3 +27,13 @@ jobs:
           RAILS_ENV: test
           SECRET_KEY_BASE: ci-only-secret-key-base
           TOKEN_SECRET: ci-only-token-secret
+      - name: Verify CORS preflight from the frontend
+        run: bundle exec rails runner script/check_cors.rb
+        env:
+          RAILS_ENV: test
+          SECRET_KEY_BASE: ci-only-secret-key-base
+          TOKEN_SECRET: ci-only-token-secret
+          CORS_ORIGINS: https://quickcash.alendor.dev,http://localhost:3000
+          CORS_CHECK_ORIGIN: https://quickcash.alendor.dev
+          # Placeholder so database.yml's ERB loads; the check never connects.
+          DATABASE_URL: postgres://ci:ci@localhost:5432/ci_unused
