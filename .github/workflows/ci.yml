@@ -45,3 +45,35 @@ jobs:
           CORS_CHECK_ORIGIN: https://quickcash.alendor.dev
           # Placeholder so database.yml's ERB loads; the check never connects.
           DATABASE_URL: postgres://ci:ci@localhost:5432/ci_unused
+
+  smoke-test:
+    runs-on: ubuntu-22.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: quik_cash_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      BUNDLE_WITHOUT: development
+      RAILS_ENV: test
+      DATABASE_URL: postgres://ci:ci@localhost:5432/quik_cash_test
+      SECRET_KEY_BASE: ci-only-secret-key-base
+      TOKEN_SECRET: ci-only-token-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.1.7
+          bundler-cache: true
+      - name: Load the schema
+        run: bundle exec rails db:schema:load
+      - name: Run the API smoke test (Clerk sign-in, listings, buy, delete)
+        run: bundle exec rails runner script/smoke_test.rb
