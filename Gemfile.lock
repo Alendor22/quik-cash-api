@@ -99,7 +99,7 @@ GEM
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
-    prism (2.3.0)
+    prism (1.9.0)
     pry (0.16.1)
       coderay (~> 1.1)
       method_source (~> 1.0)
@@ -173,6 +173,7 @@ DEPENDENCIES
   jwt (~> 2.10)
   nokogiri (>= 1.16.8)
   pg (>= 0.18, < 2.0)
+  prism (< 2)
   pry
   puma (~> 6.5)
   rack (>= 2.2.3)
