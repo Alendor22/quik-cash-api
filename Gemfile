@@ -7,7 +7,7 @@ ruby '3.1.7'
 gem 'dotenv-rails', '~> 2.1', '>= 2.1.1'
 # Only the Rails frameworks this API uses (no Active Storage, Action Cable,
 # Action Mailer, Action Mailbox or Action Text), so their gems stay out of the bundle.
-rails_version = '~> 6.0.6'
+rails_version = '~> 7.2.2'
 gem 'activesupport', rails_version
 gem 'activemodel', rails_version
 gem 'activerecord', rails_version
@@ -15,12 +15,11 @@ gem 'activejob', rails_version
 gem 'actionpack', rails_version
 gem 'actionview', rails_version
 gem 'railties', rails_version
-# Nokogiri 1.10.x cannot build reliably on Render's Ruby 3.1 image.
-gem 'nokogiri', '~> 1.16.8'
+gem 'nokogiri', '>= 1.16.8'
 # Use postgresql as the database for Active Record
 gem 'pg', '>= 0.18', '< 2.0'
 # Use Puma as the app server
-gem "puma", ">= 4.3.5"
+gem 'puma', '~> 6.5'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 # gem 'jbuilder', '~> 2.7'
 # Use Active Model has_secure_password
@@ -28,7 +27,7 @@ gem 'bcrypt', '~> 3.1.7'
 gem 'jwt', '~> 2.10'
 
 # Reduces boot times through caching; required in config/boot.rb
-gem 'bootsnap', '>= 1.4.2', require: false
+gem 'bootsnap', '>= 1.18', require: false
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
 gem 'rack-cors'
@@ -40,14 +39,7 @@ group :development, :test do
   gem 'pry'
 end
 
-group :development do
-  gem 'listen', '>= 3.0.5', '< 3.2'
-  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring'
-  gem 'spring-watcher-listen', '~> 2.0.0'
-end
-
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 # gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
-gem 'active_model_serializers'
+gem 'active_model_serializers', '~> 0.10.15'
 
