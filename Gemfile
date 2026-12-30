@@ -15,6 +15,8 @@ gem 'activejob', rails_version
 gem 'actionpack', rails_version
 gem 'actionview', rails_version
 gem 'railties', rails_version
+# prism 2.x (pulled in by irb) needs Ruby 3.3; stay on 1.x while on Ruby 3.1.
+gem 'prism', '< 2'
 gem 'nokogiri', '>= 1.16.8'
 # Use postgresql as the database for Active Record
 gem 'pg', '>= 0.18', '< 2.0'
