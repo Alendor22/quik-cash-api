@@ -73,7 +73,9 @@ jobs:
         with:
           ruby-version: 3.1.7
           bundler-cache: true
-      - name: Load the schema
-        run: bundle exec rails db:schema:load
+      - name: Build the database from migrations
+        run: bundle exec rails db:migrate
+      - name: Check db/schema.rb matches the migrations
+        run: git diff --exit-code db/schema.rb
       - name: Run the API smoke test (Clerk sign-in, listings, buy, delete)
         run: bundle exec rails runner script/smoke_test.rb
